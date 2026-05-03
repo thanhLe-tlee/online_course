@@ -1,0 +1,33 @@
+<IfModule mod_rewrite.c>
+    # Enable rewrite engine
+    RewriteEngine On
+    
+    # Set base directory
+    RewriteBase /
+
+    # Remove trailing slash from URL
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ $1 [L,R=301]
+
+    # Rewrite all requests to index.php except actual files and directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Disable directory listing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always append X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent MIME type sniffing
+    Header always append X-Content-Type-Options "nosniff"
+    
+    # Enable XSS protection
+    Header always append X-XSS-Protection "1; mode=block"
+</IfModule>
