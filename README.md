@@ -41,7 +41,7 @@ online_course/
 ├── resources/
 │   └── views/
 ├── online_course_db.sql
-├──report_Online_couse.pdf
+├── report_Online_couse.pdf
 └── README.md
 ```
 
